@@ -1,0 +1,448 @@
+/* ═══════════════════════════════════════════════
+   DISEÑO DE CAJA DE REGALO CON DÍA Y NÚMERO ENCIMA
+   ═══════════════════════════════════════════════ */
+
+.day-gift-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* ── ENCABEZADO: DÍA Y NÚMERO ENCIMA DEL REGALO ── */
+.day-gift-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 0.6rem;
+  text-align: center;
+  user-select: none;
+}
+
+/* Nombre del día (en rosita) */
+.day-gift-weekday {
+  font-family: 'Bodoni Moda', 'Georgia', serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--pink, #eca0e9);
+  line-height: 1;
+  margin-bottom: 0.2rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Número del día (en color snow, grande en Cooper Black) */
+.day-gift-number {
+  font-family: 'Cooper Black', 'Georgia', serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--snow, snow);
+  line-height: 1;
+  text-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.7),
+    0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* ── CAJA DE REGALO ── */
+.gift-box-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 0.95;
+  border-radius: 14px;
+  cursor: pointer;
+  background-color: var(--box-color, #7e1a1c);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  user-select: none;
+  margin-top: 10px; /* Espacio para que el moño superior no se corte */
+}
+
+/* ── MOÑO CLÁSICO DE REGALO EN LA PARTE SUPERIOR ── */
+.gift-box-bow {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 22px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.bow-knot {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  background-color: var(--ribbon-color, #e4c676);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  z-index: 3;
+}
+
+.bow-loop {
+  position: absolute;
+  top: 0;
+  width: 22px;
+  height: 18px;
+  background-color: var(--ribbon-color, #e4c676);
+  border-radius: 50% 50% 10% 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+}
+
+.bow-loop-left {
+  left: 4px;
+  transform: rotate(-25deg);
+}
+
+.bow-loop-right {
+  right: 4px;
+  transform: rotate(25deg) scaleX(-1);
+}
+
+.bow-ribbon-tail {
+  position: absolute;
+  top: 14px;
+  width: 6px;
+  height: 12px;
+  background-color: var(--ribbon-color, #e4c676);
+  z-index: 1;
+}
+
+.bow-tail-left {
+  left: 14px;
+  transform: rotate(20deg);
+  border-radius: 0 0 2px 2px;
+}
+
+.bow-tail-right {
+  right: 14px;
+  transform: rotate(-20deg);
+  border-radius: 0 0 2px 2px;
+}
+
+/* ── TAPA DE LA CAJA DE REGALO ── */
+.gift-box-lid {
+  position: absolute;
+  top: 0;
+  left: -2px;
+  right: -2px;
+  height: 20px;
+  background-color: var(--lid-color, var(--box-color));
+  border-radius: 14px 14px 4px 4px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  z-index: 4;
+}
+
+.lid-ribbon-vertical {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  background-color: var(--ribbon-color, #e4c676);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
+}
+
+/* ── CINTAS CRUZADAS DEL PAQUETE DE REGALO ── */
+.gift-ribbon-v {
+  position: absolute;
+  top: 20px;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  background-color: var(--ribbon-color, #e4c676);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.18);
+  z-index: 2;
+}
+
+.gift-ribbon-h {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  height: 18px;
+  background-color: var(--ribbon-color, #e4c676);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.18);
+  z-index: 2;
+  opacity: 0.9;
+}
+
+/* ── CUERPO Y CENTRO DE LA CAJA DE REGALO ── */
+.gift-box-body {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.4rem 0.5rem 0.5rem;
+}
+
+.gift-box-center-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* ── PRÓXIMO DÍA: Cuenta atrás a las 09:00 AM en color #7e1a1c ── */
+.next-countdown-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fdf2dc;
+  border: 1.5px solid var(--burgundy, #7e1a1c);
+  border-radius: 9px;
+  padding: 0.25rem 0.55rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+  max-width: 92%;
+}
+
+.next-countdown-badge .countdown-label {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--burgundy, #7e1a1c);
+  line-height: 1.1;
+}
+
+.next-countdown-badge .countdown-digits {
+  font-family: 'Cooper Black', 'Georgia', serif;
+  font-size: 0.88rem;
+  color: var(--burgundy, #7e1a1c);
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  margin-top: 1px;
+}
+
+/* ── DÍA DESBLOQUEADO LISTO PARA ABRIR ── */
+.gift-status-tag.ready-tag {
+  background: rgba(123, 146, 94, 0.9);
+  border: 1.5px solid #ffffff;
+  padding: 0.28rem 0.75rem;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.gift-status-tag.ready-tag .status-text {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.72rem;
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.sparkle-dot {
+  font-size: 0.8rem;
+  animation: pulseWax 1.5s infinite;
+}
+
+/* ── DÍA YA ABIERTO ── */
+.gift-status-tag.opened-tag {
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 0.22rem 0.6rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.gift-status-tag.opened-tag .status-text {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.65rem;
+  color: var(--cream, #fdf2dc);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.gift-mini-emoji {
+  font-size: 0.95rem;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* ── DÍA BLOQUEADO ── */
+.gift-status-tag.locked-tag {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 0.22rem 0.6rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.gift-status-tag.locked-tag .status-text {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.65rem;
+  color: var(--cream, #fdf2dc);
+  opacity: 0.85;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════════
+   ESTADOS DE LA CAJA DE REGALO
+   ═══════════════════════════════════════════════ */
+
+/* Bloqueada */
+.gift-box-card.locked {
+  cursor: default;
+  opacity: 0.82;
+}
+
+/* Próximo día a abrir */
+.gift-box-card.is-next {
+  opacity: 1;
+  border-color: var(--burgundy, #7e1a1c);
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.45),
+    0 0 16px rgba(126, 26, 28, 0.4);
+}
+
+/* Desbloqueada (lista para abrir) */
+.gift-box-card.unlocked {
+  cursor: pointer;
+  opacity: 1;
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.4),
+    0 0 18px var(--ribbon-color, #e4c676);
+}
+
+.gift-box-card.unlocked:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.5),
+    0 0 26px var(--ribbon-color, #e4c676);
+}
+
+.gift-box-card.unlocked:hover .gift-box-lid {
+  transform: translateY(-3px);
+  transition: transform 0.25s ease;
+}
+
+.gift-box-card.unlocked:hover .ready-tag {
+  transform: scale(1.08);
+}
+
+/* Abierta */
+.gift-box-card.opened {
+  cursor: pointer;
+  opacity: 0.95;
+}
+
+.gift-box-card.opened:hover {
+  transform: translateY(-3px);
+  opacity: 1;
+}
+
+/* ═══════════════════════════════════════════════
+   DÍA 25 ESPECIAL (EL GRAN REGALO DE NAVIDAD)
+   ═══════════════════════════════════════════════ */
+
+.special-wrapper .day-gift-weekday {
+  font-size: 0.95rem;
+  letter-spacing: 0.22em;
+}
+
+.special-wrapper .day-gift-number {
+  font-size: 3.4rem;
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.8),
+    0 0 12px rgba(243, 210, 111, 0.5);
+}
+
+.gift-box-card.special-day {
+  aspect-ratio: 1.1 / 1;
+  border: 2.5px solid #d4a843; /* Dorado navideño */
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.5),
+    0 0 28px rgba(212, 168, 67, 0.45);
+}
+
+.gift-box-card.special-day .gift-box-bow {
+  width: 60px;
+  height: 28px;
+  top: -15px;
+}
+
+.gift-box-card.special-day .bow-knot {
+  width: 18px;
+  height: 18px;
+}
+
+.gift-box-card.special-day .bow-loop {
+  width: 28px;
+  height: 22px;
+}
+
+/* Animaciones */
+@keyframes pulseWax {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE DESIGN
+   ═══════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .day-gift-number {
+    font-size: 1.9rem;
+  }
+  .day-gift-weekday {
+    font-size: 0.65rem;
+  }
+  .special-wrapper .day-gift-number {
+    font-size: 2.8rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .day-gift-number {
+    font-size: 1.6rem;
+  }
+  .day-gift-weekday {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+  .gift-box-card {
+    border-radius: 10px;
+  }
+  .gift-status-tag.ready-tag {
+    padding: 0.2rem 0.5rem;
+  }
+  .gift-status-tag.ready-tag .status-text {
+    font-size: 0.62rem;
+  }
+}

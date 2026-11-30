@@ -1,0 +1,631 @@
+/* ═══════════════════════════════════════════════
+   MODAL EN FORMA DE CARTA SALIENDO DE LA CAJA DE REGALO
+   ═══════════════════════════════════════════════ */
+
+.letter-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 10, 6, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1500;
+  padding: 1.5rem 1rem;
+  animation: letterOverlayFade 0.35s ease;
+  overflow-y: auto;
+}
+
+/* Escenario que contiene la caja y la carta */
+.letter-scene {
+  position: relative;
+  max-width: 500px;
+  width: 100%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── EFECTO DE APERTURA: DESTELLOS Y RAYOS DE LUZ ── */
+.gift-opening-burst {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.opening-light-beam {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 220px;
+  height: 180px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at bottom, rgba(255, 235, 150, 0.6) 0%, rgba(255, 215, 100, 0.25) 40%, rgba(255, 215, 100, 0) 75%);
+  clip-path: polygon(25% 100%, 75% 100%, 100% 0%, 0% 0%);
+  animation: lightBeamBurst 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+.opening-sparkle {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 0);
+  opacity: 0;
+  pointer-events: none;
+  animation: sparkleBurst 1.1s cubic-bezier(0.2, 0.8, 0.25, 1) forwards;
+  animation-delay: var(--anim-delay, 0.4s);
+  filter: drop-shadow(0 2px 6px rgba(255, 220, 100, 0.8));
+}
+
+/* ── CAJA DE REGALO ABIERTA DE FONDO (CONTENIDA Y ELEGANTE) ── */
+.gift-modal-box-back {
+  position: absolute;
+  top: -12px;
+  width: 96%;
+  height: 38px;
+  background-color: var(--letter-accent, #7e1a1c);
+  border-radius: 14px 14px 0 0;
+  z-index: 1;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.35);
+  border-top: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Tapa del regalo que se abre con inclinación natural sin salirse de la pantalla */
+.gift-modal-lid-popping {
+  position: absolute;
+  top: -16px;
+  left: 5%;
+  right: 5%;
+  height: 24px;
+  background-color: var(--letter-accent, #7e1a1c);
+  border-radius: 10px 10px 4px 4px;
+  border: 1.5px solid var(--ribbon-color, #e4c676);
+  box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.35);
+  z-index: 3;
+  transform-origin: 15% 100%;
+  animation: lidGentleOpen 0.75s cubic-bezier(0.18, 0.89, 0.32, 1.2) forwards;
+}
+
+.gift-modal-lid-open {
+  position: absolute;
+  top: -18px;
+  left: 6%;
+  right: 6%;
+  height: 22px;
+  background-color: var(--letter-accent, #7e1a1c);
+  border-radius: 10px 10px 4px 4px;
+  transform: rotate(-3deg);
+  border: 1.5px solid var(--ribbon-color, #e4c676);
+  box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.modal-lid-ribbon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  background-color: var(--ribbon-color, #e4c676);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Lazo sobre la tapa */
+.modal-lid-bow {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-lid-bow::before,
+.modal-lid-bow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 13px;
+  height: 10px;
+  border: 2.5px solid var(--ribbon-color, #e4c676);
+  border-radius: 50% 50% 10% 50%;
+}
+
+.modal-lid-bow::before {
+  left: 1px;
+  transform: rotate(-25deg);
+}
+
+.modal-lid-bow::after {
+  right: 1px;
+  transform: rotate(25deg) scaleX(-1);
+}
+
+.lid-bow-knot {
+  position: relative;
+  z-index: 2;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--ribbon-color, #e4c676);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* ── LA CARTA (PAPEL DE CARTA VINTAGE QUE EMERGE) ── */
+.letter-sheet {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  background: #fdfaf2;
+  color: #3b281c;
+  border-radius: 16px;
+  padding: 2.2rem 2rem 2rem;
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.5),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(126, 26, 28, 0.15);
+  border: 3px double var(--letter-accent, #7e1a1c);
+  animation: letterEmergesFromGift 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  overflow: hidden;
+}
+
+/* Marca de agua / ribete de papel vintage */
+.letter-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(126, 26, 28, 0.2);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+/* Botón cerrar carta */
+.letter-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(126, 26, 28, 0.08);
+  border: 1px solid rgba(126, 26, 28, 0.25);
+  color: #7e1a1c;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.letter-close-btn:hover {
+  background: #7e1a1c;
+  color: #fdf2dc;
+  transform: rotate(90deg) scale(1.1);
+}
+
+/* ── ENCABEZADO POSTAL ── */
+.letter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px solid rgba(126, 26, 28, 0.2);
+  padding-bottom: 0.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.letter-postmark-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.letter-stamp-emoji {
+  font-size: 1.6rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.letter-postmark-text {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--letter-accent, #7e1a1c);
+  opacity: 0.85;
+}
+
+.letter-day-badge {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--letter-accent, #7e1a1c);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.badge-flourish {
+  font-size: 0.65rem;
+  color: #7b925e;
+}
+
+/* ── SALUDO Y TÍTULO ── */
+.letter-greeting {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: #563927;
+  margin-bottom: 0.4rem;
+}
+
+.letter-gift-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Cooper Black', 'Georgia', serif;
+  font-size: 1.7rem;
+  color: var(--letter-accent, #7e1a1c);
+  margin-bottom: 1.1rem;
+  line-height: 1.2;
+}
+
+.gift-title-emoji {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.15));
+}
+
+/* ── POLAROID / FOTOGRAFÍA DEL REGALO ── */
+.letter-photo-frame {
+  position: relative;
+  background: #ffffff;
+  padding: 10px 10px 16px;
+  border-radius: 6px;
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.18),
+    0 2px 6px rgba(0, 0, 0, 0.1);
+  margin: 1rem auto 1.4rem;
+  max-width: 360px;
+  width: 100%;
+  transform: rotate(-1.5deg);
+  transition: transform 0.3s ease;
+}
+
+.letter-photo-frame:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+/* Cinta adhesiva washi tape arriba */
+.photo-washi-tape {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 18px;
+  background: rgba(220, 200, 170, 0.7);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  border-left: 2px dashed rgba(255, 255, 255, 0.5);
+  border-right: 2px dashed rgba(255, 255, 255, 0.5);
+  z-index: 5;
+}
+
+.photo-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #ebe4d8;
+}
+
+.letter-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.4s ease, transform 0.5s ease;
+}
+
+.letter-photo-img.loading {
+  opacity: 0;
+}
+
+.letter-photo-img.loaded {
+  opacity: 1;
+}
+
+.photo-placeholder-loading,
+.photo-placeholder-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f2ede4;
+  color: #7a6558;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.85rem;
+}
+
+.fallback-emoji {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.photo-caption {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.75rem;
+  font-style: italic;
+  color: #7a6558;
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* ── TEXTO / MENSAJE DE LA CARTA ── */
+.letter-body-text {
+  margin: 1.1rem 0 1.4rem;
+}
+
+.letter-paragraph {
+  font-family: 'Bodoni Moda', 'Georgia', serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #4a3728;
+  font-weight: 400;
+  text-align: justify;
+}
+
+/* ── FIRMA Y SELLO DE LACRE DE LA CARTA ── */
+.letter-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-top: 1px dashed rgba(126, 26, 28, 0.25);
+  padding-top: 1rem;
+  margin-top: 1rem;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.letter-signoff {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Bodoni Moda', serif;
+}
+
+.signoff-phrase {
+  font-size: 0.92rem;
+  font-style: italic;
+  color: #6e4d36;
+}
+
+.signoff-signature {
+  font-family: 'Cooper Black', 'Georgia', serif;
+  font-size: 1.2rem;
+  color: var(--letter-accent, #7e1a1c);
+  margin-top: 0.2rem;
+}
+
+/* Acciones en el pie de la carta (Botón Reabrir + Sello de lacre con el día) */
+.letter-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* Botón Reabrir abajo a la derecha */
+.letter-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--letter-accent, #7e1a1c);
+  background: #fdf2dc;
+  border: 1.5px solid rgba(126, 26, 28, 0.35);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.letter-replay-btn .replay-icon {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.letter-replay-btn .replay-label {
+  letter-spacing: 0.02em;
+}
+
+.letter-replay-btn:hover {
+  background: var(--letter-accent, #7e1a1c);
+  color: #fdf2dc;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 12px rgba(126, 26, 28, 0.25);
+}
+
+.letter-replay-btn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+/* Sello de lacre estampado */
+.letter-wax-seal {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #a82327 0%, #7e1a1c 70%, #4a1012 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.35),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  flex-shrink: 0;
+}
+
+.letter-wax-inner {
+  font-family: 'Cooper Black', serif;
+  font-size: 1rem;
+  color: #fdf2dc;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* ── ANIMACIONES DE APERTURA DEL REGALO ── */
+@keyframes letterOverlayFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes letterSceneSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* La tapa del regalo se abre suavemente con inclinación natural sin salirse de la pantalla */
+@keyframes lidGentleOpen {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-12px) rotate(-8deg);
+  }
+  65% {
+    transform: translateY(-8px) rotate(-6deg);
+  }
+  100% {
+    transform: translateY(-9px) rotate(-6deg);
+  }
+}
+
+/* Ráfaga de luz dorada saliendo de la caja de regalo */
+@keyframes lightBeamBurst {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.3);
+  }
+  30% {
+    opacity: 0.95;
+    transform: translateX(-50%) scale(1.1);
+  }
+  70% {
+    opacity: 0.6;
+    transform: translateX(-50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scale(1.15);
+  }
+}
+
+/* Partículas y destellos mágicos que salen disparados */
+@keyframes sparkleBurst {
+  0% {
+    transform: translate(-50%, 0) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--target-x, 0px) * 0.6), calc(var(--target-y, 0px) * 0.6)) scale(1.3) rotate(45deg);
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--target-x, 0px)), var(--target-y, 0px)) scale(0.6) rotate(90deg);
+  }
+}
+
+/* La carta sale desde el fondo de la caja y se expande suavemente */
+@keyframes letterEmergesFromGift {
+  0% {
+    opacity: 0;
+    transform: translateY(70px) scale(0.85);
+  }
+  40% {
+    opacity: 0.7;
+    transform: translateY(15px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes letterUnfold {
+  0% {
+    transform: translateY(50px) scaleY(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 520px) {
+  .letter-sheet {
+    padding: 1.6rem 1.2rem 1.4rem;
+  }
+  .letter-gift-title {
+    font-size: 1.35rem;
+  }
+  .gift-title-emoji {
+    font-size: 1.5rem;
+  }
+  .letter-paragraph {
+    font-size: 0.95rem;
+  }
+  .letter-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+  .letter-footer-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .letter-replay-btn {
+    font-size: 0.78rem;
+    padding: 0.35rem 0.7rem;
+  }
+  .signoff-signature {
+    font-size: 1.05rem;
+  }
+  .letter-wax-seal {
+    width: 36px;
+    height: 36px;
+  }
+  .letter-wax-inner {
+    font-size: 0.85rem;
+  }
+}

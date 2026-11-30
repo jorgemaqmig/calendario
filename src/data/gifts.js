@@ -1,180 +1,282 @@
-// 🎁 Configura aquí los regalos para cada día
-// Cada día tiene: emoji, título, descripción, y opcionalmente una imagen
+// 🎁 Configuración de los 25 regalos del Calendario de Adviento
+// Cada caja de regalo tiene su propio papel de regalo (boxColor) y cinta (ribbonColor)
+// De cada regalo sale su carta personalizada con texto e imagen.
+
 const gifts = [
   {
     day: 1,
-    emoji: "💌",
-    title: "Carta de amor",
-    description: "Una carta escrita a mano contándote todo lo que significas para mí.",
-    color: "#F8C8DC", // rosa pastel
+    title: "Fantasy Hydrogel Eye Pad",
+    description: "Para que te los pongas algún día mientras juegas a la Switch o ves alguna peli/serie, espero que te gusten mucho y que te den una sensación muy guay.",
+    boxColor: "#661315", // Burdeos profundo
+    lidColor: "#3f090b",
+    ribbonColor: "#e4c676", // Oro champán
+    image: "fotos/hydrogelpad.jpeg",
+    stationeryIcon: "🕊️",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 2,
-    emoji: "🍫",
-    title: "Chocolate artesanal",
-    description: "Una caja de bombones artesanales de tu chocolatería favorita.",
-    color: "#C9E4CA", // verde menta
+    title: "Charcoal Black Head Mask",
+    description: "Me la puse yo en Lugones y nos lo pasamos muy bien, así que espero que te lo pases muy bien tú también mientras te lo pones.",
+    boxColor: "#1e382b", // Verde bosque
+    lidColor: "#10241a",
+    ribbonColor: "#e6ace1", // Crema suave
+    image: "fotos/charcoal.jpeg",
+    stationeryIcon: "🍬",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 3,
-    emoji: "🎬",
-    title: "Noche de cine",
-    description: "Noche de pelis navideñas con palomitas, mantita y chocolate caliente.",
-    color: "#F5E6CC", // beige cálido
+    title: "Technic Powder Vitamine C",
+    description: "Tus míticos polvos de Technic que alguna vez nos ha costado mucho encontrar, nunca está de más tener de repuesto.",
+    boxColor: "#7c3b28", // Terracota cálido
+    lidColor: "#3a1a10",
+    ribbonColor: "#e9d2af", // Marfil
+    image: "fotos/polvos.jpeg",
+    stationeryIcon: "🍿",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 4,
-    emoji: "🧴",
-    title: "Kit de spa",
-    description: "Un kit de spa en casa: mascarilla, velas aromáticas y sales de baño.",
-    color: "#D4C5F9", // lavanda
+    title: "Cocoa Oil Face Mask",
+    description: "Una mascarilla más para que te pongas algún día super chill, o para que nos la pongamos los dos... ¡lo que prefieras!.",
+    boxColor: "#8f475b", // Rosa antiguo
+    lidColor: "#582a36",
+    ribbonColor: "#ebd8a7", // Oro suave
+    image: "fotos/cocoaoil.jpeg",
+    stationeryIcon: "✨",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 5,
-    emoji: "📖",
-    title: "Libro especial",
-    description: "Ese libro que llevas tiempo queriendo leer, envuelto con mucho cariño.",
-    color: "#FFD6A5", // melocotón
+    title: "Cucumber Eye Pad",
+    description: "CUCUMBEEEEER jajaja, creo que estos parches están guays, tienen pinta de fresquitos, así que ya me dirás que tal.",
+    boxColor: "#3e5239", // Salvia pino
+    lidColor: "#243321",
+    ribbonColor: "#edd382", // Champán
+    image: "fotos/cucumber.jpeg",
+    stationeryIcon: "📚",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 6,
-    emoji: "🎵",
-    title: "Playlist personalizada",
-    description: "Una playlist de Spotify con todas nuestras canciones y algunas nuevas por descubrir.",
-    color: "#A8D8EA", // azul bebé
+    title: "Eyelash Curler",
+    description: "Podrás cambiar el que ya tienes, no sé cuánto tiempo tiene el tuyo, pero así tienes un repuesto para cuando se te rompa.",
+    boxColor: "#1c2d3f", // Azul medianoche
+    lidColor: "#0f1822",
+    ribbonColor: "#e6edf3", // Nieve plateada
+    image: "fotos/eyelash.jpeg",
+    stationeryIcon: "🎶",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 7,
-    emoji: "🧣",
     title: "Bufanda calentita",
-    description: "Una bufanda suave y calentita para los días fríos de invierno.",
-    color: "#F8C8DC",
+    description: "",
+    boxColor: "#4a2e1d", // Chocolate tostado
+    lidColor: "#27180f",
+    ribbonColor: "#c2cca8", // Salvia claro
+    image: "https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=800&q=80",
+    stationeryIcon: "❄️",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 8,
-    emoji: "☕",
     title: "Desayuno en la cama",
-    description: "Mañana te preparo un desayuno completo: tostadas, zumo, café y fruta.",
-    color: "#C9E4CA",
+    description: "",
+    boxColor: "#7e1a1c", // Carmesí festivo
+    lidColor: "#3f0e0f",
+    ribbonColor: "#e0a3d1", // Crema
+    image: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=800&q=80",
+    stationeryIcon: "🥐",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 9,
-    emoji: "🌟",
-    title: "Deseo cumplido",
-    description: "Un vale por un deseo: pídeme lo que quieras y lo haré realidad.",
-    color: "#F5E6CC",
+    title: "Vale por un deseo",
+    description: "",
+    boxColor: "#7a5c24", // Dorado ocre
+    lidColor: "#3f2e12",
+    ribbonColor: "#9c262a", // Cinta rubí
+    image: "https://images.unsplash.com/photo-1519751138087-5bf79df62d5b?auto=format&fit=crop&w=800&q=80",
+    stationeryIcon: "⭐",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 10,
-    emoji: "🎨",
-    title: "Tarde creativa",
-    description: "Una tarde de pintura juntos: lienzos, pinceles y música de fondo.",
-    color: "#D4C5F9",
+    title: "Tarde creativa juntos",
+    description: "",
+    boxColor: "#4d243e", // Ciruela
+    lidColor: "#301526",
+    ribbonColor: "#f3cad7", // Rosa dulce
+    image: "https://images.unsplash.com/photo-1460661419200-fd435f417dce?auto=format&fit=crop&w=800&q=80",
+    stationeryIcon: "🖌️",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 11,
-    emoji: "🍰",
     title: "Tarta casera",
-    description: "Tu tarta favorita hecha con mis propias manos (y mucho amor).",
-    color: "#FFD6A5",
+    description: "",
+    boxColor: "#6b3a24", // Castaño
+    lidColor: "#351c11",
+    ribbonColor: "#f5f1bb", // Crema pastelera
+    image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80",
+    stationeryIcon: "🧁",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 12,
-    emoji: "📸",
-    title: "Álbum de fotos",
-    description: "Un álbum con nuestros mejores momentos juntos este año.",
-    color: "#A8D8EA",
+    title: "Álbum de recuerdos",
+    description: "",
+    boxColor: "#912b52", // Verde abeto
+    lidColor: "#641e39",
+    ribbonColor: "#e8cf8d", // Oro fino
+    image: "https://images.unsplash.com/photo-1544377193-33dcf4d68fb5?auto=format&fit=crop&w=800&q=80",
+    stationeryIcon: "📷",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 13,
-    emoji: "🕯️",
-    title: "Vela aromática",
-    description: "Una vela aromática de edición limitada con aroma a galletas navideñas.",
-    color: "#F8C8DC",
+    title: "Vela aromática navideña",
+    description: "",
+    boxColor: "#6b181e", // Granate vela
+    lidColor: "#3f0f13",
+    ribbonColor: "#e6caa1", // Dorado arena
+    image: "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=80",
+    stationeryIcon: "🕯️",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 14,
-    emoji: "💍",
-    title: "Joyita especial",
-    description: "Un detallito brillante que he elegido pensando solo en ti.",
-    color: "#C9E4CA",
+    title: "Un detallito brillante",
+    description: "",
+    boxColor: "#5b3846", // Malva joya
+    lidColor: "#351d27",
+    ribbonColor: "#e7a1a1", // Blanco nieve
+    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80",
+    stationeryIcon: "💎",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 15,
-    emoji: "🎄",
-    title: "Decorar juntos",
-    description: "Tarde de decoración navideña: árbol, luces y villancicos.",
-    color: "#F5E6CC",
+    title: "Tarde de decorar el árbol",
+    description: "",
+    boxColor: "#173727", // Verde árbol
+    lidColor: "#0e2017",
+    ribbonColor: "#9e2329", // Rojo lazo
+    image: "https://images.unsplash.com/photo-1512474932049-78ac69ede12c?auto=format&fit=crop&w=800&q=80",
+    stationeryIcon: "🎄",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 16,
-    emoji: "🍷",
     title: "Cena romántica",
-    description: "Reserva en ese restaurante que tanto te gusta. Tú y yo solos.",
-    color: "#D4C5F9",
+    description: "",
+    boxColor: "#58141b", // Tinto reserva
+    lidColor: "#24090c",
+    ribbonColor: "#dfc578", // Oro brillante
+    image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
+    stationeryIcon: "🥂",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 17,
-    emoji: "🧁",
-    title: "Repostería juntos",
-    description: "Tarde de hacer galletas navideñas con formas divertidas.",
-    color: "#FFD6A5",
+    title: "Tarde de galletas navideñas",
+    description: "",
+    boxColor: "#5e3621", // Jengibre
+    lidColor: "#311f15",
+    ribbonColor: "#cce4d0", // Menta pastel
+    image: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=80",
+    stationeryIcon: "🍪",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 18,
-    emoji: "🎶",
-    title: "Concierto",
-    description: "Dos entradas para un concierto o evento que te va a encantar.",
-    color: "#A8D8EA",
+    title: "Entradas para un plan sorpresa",
+    description: "",
+    boxColor: "#1f2a36", // Azul teatro
+    lidColor: "#131c25",
+    ribbonColor: "#dfa375", // Cobre suave
+    image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80",
+    stationeryIcon: "🎟️",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 19,
-    emoji: "🌹",
-    title: "Ramo de flores",
-    description: "Un ramo de tus flores favoritas esperándote al llegar a casa.",
-    color: "#F8C8DC",
+    title: "Ramo de flores de invierno",
+    description: "",
+    boxColor: "#7e2a42", // Rosa floral
+    lidColor: "#3b1620",
+    ribbonColor: "#faeedb", // Vainilla
+    image: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80",
+    stationeryIcon: "💐",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 20,
-    emoji: "🎮",
-    title: "Tarde de juegos",
-    description: "Tarde de juegos de mesa, videojuegos o lo que tú elijas.",
-    color: "#C9E4CA",
+    title: "Tarde de risas y juegos",
+    description: "",
+    boxColor: "#2b4534", // Verde pino
+    lidColor: "#16241a",
+    ribbonColor: "#ebd596", // Oro cálido
+    image: "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=800&q=80",
+    stationeryIcon: "🎲",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 21,
-    emoji: "✈️",
-    title: "Escapada sorpresa",
-    description: "Pista: haz la maleta... ¡Nos vamos de escapada sorpresa!",
-    color: "#F5E6CC",
+    title: "Pista de escapada sorpresa",
+    description: "",
+    boxColor: "#573827", // Cuero de viaje
+    lidColor: "#271a12",
+    ribbonColor: "#9c263d", // Granate
+    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+    stationeryIcon: "🧭",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 22,
-    emoji: "🧶",
-    title: "Pijama navideño",
-    description: "Un pijama calentito y navideño para las noches de mantita.",
-    color: "#D4C5F9",
+    title: "Pijama navideño a juego",
+    description: "",
+    boxColor: "#4a1c2d", // Arándano
+    lidColor: "#250f17",
+    ribbonColor: "#b2ccb5", // Salvia claro
+    image: "https://images.unsplash.com/photo-1543257580-7269da773bf5?auto=format&fit=crop&w=800&q=80",
+    stationeryIcon: "🧦",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 23,
-    emoji: "💝",
-    title: "Cupones de amor",
-    description: "Un talonario de cupones canjeables: masajes, cenas, caprichos...",
-    color: "#FFD6A5",
+    title: "Talonario de cupones de amor",
+    description: "",
+    boxColor: "#744222", // Caramelo
+    lidColor: "#3b2212",
+    ribbonColor: "#c4c0f0", // Nata
+    image: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=800&q=80",
+    stationeryIcon: "🎟️",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 24,
-    emoji: "🌙",
-    title: "Nochebuena especial",
-    description: "Esta noche es nuestra. He preparado algo muy especial para los dos.",
-    color: "#A8D8EA",
+    title: "Nochebuena mágica",
+    description: "",
+    boxColor: "#142d20", // Bosque de Nochebuena
+    lidColor: "#0c1f15",
+    ribbonColor: "#edd483", // Oro luminoso
+    image: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=800&q=80",
+    stationeryIcon: "🕯️",
+    greeting: "El regalo de hoy es...",
   },
   {
     day: 25,
-    emoji: "🎁",
-    title: "¡Feliz Navidad!",
-    description: "El regalo más grande eres tú. Te quiero con todo mi corazón. ¡Feliz Navidad, mi amor!",
-    color: "#F8C8DC",
+    title: "¡Feliz Navidad, mi vida!",
+    description: "",
+    boxColor: "#801217", // Rubí real navideño
+    lidColor: "#410b0d",
+    ribbonColor: "#f3d26f", // Oro imperial con brillo
+    image: "https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=800&q=80",
+    stationeryIcon: "⭐",
+    greeting: "El regalo de hoy es...",
   },
 ];
 

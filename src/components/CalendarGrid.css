@@ -1,0 +1,71 @@
+.calendar-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Filas de 4 columnas para los días 1 al 24 */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.6rem 1.3rem;
+  align-items: start;
+}
+
+/* ── Día 25 especial centrado y más grande ── */
+.day-25-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2.8rem;
+  position: relative;
+  width: 100%;
+}
+
+.day-25-star {
+  font-size: 2.4rem;
+  color: #f3d26f;
+  margin-bottom: 0.8rem;
+  animation: starPulse 3s ease-in-out infinite;
+  text-shadow: 0 0 24px rgba(243, 210, 111, 0.7);
+}
+
+.day-25-container .day-gift-wrapper {
+  width: 50%;
+  max-width: 320px;
+  min-width: 220px;
+}
+
+@keyframes starPulse {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(15deg);
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .calendar-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem 1.1rem;
+  }
+
+  .day-25-container .day-gift-wrapper {
+    width: 65%;
+  }
+}
+
+@media (max-width: 520px) {
+  .calendar-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem 0.9rem;
+  }
+
+  .day-25-container .day-gift-wrapper {
+    width: 78%;
+  }
+}

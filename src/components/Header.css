@@ -1,0 +1,134 @@
+.header {
+  text-align: center;
+  padding: 2rem 1rem 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.header-decoration {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin: 0.5rem 0;
+}
+
+.header-decoration.bottom {
+  margin-top: 1rem;
+}
+
+.ornament {
+  color: var(--sage-light);
+  font-size: 0.9rem;
+  opacity: 0.6;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.ornament.star {
+  animation-delay: 1s;
+  font-size: 1.1rem;
+  color: var(--snow);
+}
+
+.ornament:nth-child(3) {
+  animation-delay: 2s;
+}
+
+.header-title {
+  margin: 0.8rem 0 0.4rem;
+}
+
+.title-line {
+  display: block;
+  font-family: 'Bodoni Moda', 'Georgia', serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--cream);
+  opacity: 0.85;
+}
+
+.title-accent {
+  display: block;
+  font-family: 'Cooper Black', 'Georgia', serif;
+  font-size: 4rem;
+  font-weight: 400;
+  color: var(--cream);
+  line-height: 1.15;
+  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.25);
+}
+
+.header-subtitle {
+  font-family: 'Bodoni Moda', 'Georgia', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--sage-light);
+  margin-top: 0.4rem;
+  opacity: 0.85;
+}
+
+/* Botón pill de cuenta atrás en el header */
+.header-countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(253, 242, 220, 0.08);
+  border: 1px solid rgba(253, 242, 220, 0.2);
+  color: var(--cream, #fdf2dc);
+  padding: 0.45rem 1.1rem;
+  border-radius: 20px;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.header-countdown-pill:hover {
+  background: rgba(253, 242, 220, 0.16);
+  border-color: var(--cream, #fdf2dc);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.15); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .title-accent {
+    font-size: 3rem;
+  }
+
+  .title-line {
+    font-size: 1.05rem;
+  }
+
+  .header-subtitle {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .title-accent {
+    font-size: 2.3rem;
+  }
+
+  .title-line {
+    font-size: 0.9rem;
+    letter-spacing: 0.18em;
+  }
+
+  .header {
+    padding: 1.5rem 1rem 1.6rem;
+  }
+
+  .header-countdown-pill {
+    font-size: 0.78rem;
+    padding: 0.4rem 0.9rem;
+  }
+}
