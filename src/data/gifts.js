@@ -16,12 +16,12 @@ const gifts = [
   },
   {
     day: 2,
-    title: "Charcoal Black Head Mask",
-    description: "Me la puse yo en Lugones y nos lo pasamos muy bien, así que espero que te lo pases muy bien tú también mientras te lo pones.",
+    title: "Papa  Noel de Chocolate",
+    description: "Un pequeño Papa Noel para la merendola de hoy, CHOCOLATEEEEEEEEEE.",
     boxColor: "#1e382b", // Verde bosque
     lidColor: "#10241a",
     ribbonColor: "#e6ace1", // Crema suave
-    image: "fotos/charcoal.jpeg",
+    image: "fotos/papanoel.jpeg",
     stationeryIcon: "🍬",
     greeting: "El regalo de hoy es...",
   },
@@ -49,12 +49,12 @@ const gifts = [
   },
   {
     day: 5,
-    title: "Cucumber Eye Pad",
-    description: "CUCUMBEEEEER jajaja, creo que estos parches están guays, tienen pinta de fresquitos, así que ya me dirás que tal.",
+    title: "Vela Aromática",
+    description: "La velita que tengo en mi habitación, ahora la tendrás en la tuya. Para que huela bien siempre.",
     boxColor: "#3e5239", // Salvia pino
     lidColor: "#243321",
     ribbonColor: "#edd382", // Champán
-    image: "fotos/cucumber.jpeg",
+    image: "fotos/vela.jpeg",
     stationeryIcon: "📚",
     greeting: "El regalo de hoy es...",
   },
@@ -71,24 +71,24 @@ const gifts = [
   },
   {
     day: 7,
-    title: "Bufanda calentita",
-    description: "",
-    boxColor: "#4a2e1d", // Chocolate tostado
-    lidColor: "#27180f",
-    ribbonColor: "#c2cca8", // Salvia claro
-    image: "https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=800&q=80",
-    stationeryIcon: "❄️",
+    title: "Charcoal Black Head Mask",
+    description: "Me la puse yo en Lugones y nos lo pasamos muy bien, así que espero que te lo pases muy bien tú también mientras te lo pones.",
+    boxColor: "#1e382b", // Verde bosque
+    lidColor: "#10241a",
+    ribbonColor: "#e6ace1", // Crema suave
+    image: "fotos/charcoal.jpeg",
+    stationeryIcon: "🍬",
     greeting: "El regalo de hoy es...",
   },
   {
     day: 8,
-    title: "Desayuno en la cama",
-    description: "",
-    boxColor: "#7e1a1c", // Carmesí festivo
-    lidColor: "#3f0e0f",
-    ribbonColor: "#e0a3d1", // Crema
-    image: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=800&q=80",
-    stationeryIcon: "🥐",
+    title: "Cucumber Eye Pad",
+    description: "CUCUMBEEEEER jajaja, creo que estos parches están guays, tienen pinta de fresquitos, así que ya me dirás que tal.",
+    boxColor: "#3e5239", // Salvia pino
+    lidColor: "#243321",
+    ribbonColor: "#edd382", // Champán
+    image: "fotos/cucumber.jpeg",
+    stationeryIcon: "📚",
     greeting: "El regalo de hoy es...",
   },
   {
