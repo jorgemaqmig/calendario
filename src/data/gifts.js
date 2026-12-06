@@ -71,12 +71,12 @@ const gifts = [
   },
   {
     day: 7,
-    title: "Charcoal Black Head Mask",
-    description: "Me la puse yo en Lugones y nos lo pasamos muy bien, así que espero que te lo pases muy bien tú también mientras te lo pones.",
+    title: "Mini Panettone",
+    description: "Un mini Panettone super rico con el que Cometilla ha posado super guapo. Que ricooooo.",
     boxColor: "#1e382b", // Verde bosque
     lidColor: "#10241a",
     ribbonColor: "#e6ace1", // Crema suave
-    image: "fotos/charcoal.jpeg",
+    image: "fotos/panettone.jpeg",
     stationeryIcon: "🍬",
     greeting: "El regalo de hoy es...",
   },
@@ -93,13 +93,13 @@ const gifts = [
   },
   {
     day: 9,
-    title: "Vale por un deseo",
-    description: "",
-    boxColor: "#7a5c24", // Dorado ocre
-    lidColor: "#3f2e12",
-    ribbonColor: "#9c262a", // Cinta rubí
-    image: "https://images.unsplash.com/photo-1519751138087-5bf79df62d5b?auto=format&fit=crop&w=800&q=80",
-    stationeryIcon: "⭐",
+    title: "Charcoal Black Head Mask",
+    description: "Me la puse yo en Lugones y nos lo pasamos muy bien, así que espero que te lo pases muy bien tú también mientras te lo pones.",
+    boxColor: "#1e382b", // Verde bosque
+    lidColor: "#10241a",
+    ribbonColor: "#e6ace1", // Crema suave
+    image: "fotos/charcoal.jpeg",
+    stationeryIcon: "🍬",
     greeting: "El regalo de hoy es...",
   },
   {
