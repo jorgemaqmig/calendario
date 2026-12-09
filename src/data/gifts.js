@@ -93,6 +93,39 @@ const gifts = [
   },
   {
     day: 9,
+    title: "Bote Orégano",
+    description: "No te parece super gracioso? Para la nena que le encanta el orégano, así tendrás un bote siempre a mano.",
+    boxColor: "#1e382b", // Verde bosque
+    lidColor: "#10241a",
+    ribbonColor: "#e6ace1", // Crema suave
+    image: "fotos/oregano.jpeg",
+    stationeryIcon: "🍬",
+    greeting: "El regalo de hoy es...",
+  },
+  {
+    day: 10,
+    title: "Muñeco de nieve de Lacasitos",
+    description: "Otro capricho de dulce para la nena, tienen buenta pinta unos lacasitos ñaaaaaam.",
+    boxColor: "#4d243e", // Ciruela
+    lidColor: "#301526",
+    ribbonColor: "#f3cad7", // Rosa dulce
+    image: "fotos/olaf.jpeg",
+    stationeryIcon: "🖌️",
+    greeting: "El regalo de hoy es...",
+  },
+  {
+    day: 11,
+    title: "Chicles hierbabuena",
+    description: "La confiable. Para cuando nos huela el boquino a ajo. Siempre vienen bien.",
+    boxColor: "#6b3a24", // Castaño
+    lidColor: "#351c11",
+    ribbonColor: "#f5f1bb", // Crema pastelera
+    image: "fotos/chicles.jpeg",
+    stationeryIcon: "🧁",
+    greeting: "El regalo de hoy es...",
+  },
+  {
+    day: 12,
     title: "Charcoal Black Head Mask",
     description: "Me la puse yo en Lugones y nos lo pasamos muy bien, así que espero que te lo pases muy bien tú también mientras te lo pones.",
     boxColor: "#1e382b", // Verde bosque
@@ -103,29 +136,7 @@ const gifts = [
     greeting: "El regalo de hoy es...",
   },
   {
-    day: 10,
-    title: "Tarde creativa juntos",
-    description: "",
-    boxColor: "#4d243e", // Ciruela
-    lidColor: "#301526",
-    ribbonColor: "#f3cad7", // Rosa dulce
-    image: "https://images.unsplash.com/photo-1460661419200-fd435f417dce?auto=format&fit=crop&w=800&q=80",
-    stationeryIcon: "🖌️",
-    greeting: "El regalo de hoy es...",
-  },
-  {
-    day: 11,
-    title: "Tarta casera",
-    description: "",
-    boxColor: "#6b3a24", // Castaño
-    lidColor: "#351c11",
-    ribbonColor: "#f5f1bb", // Crema pastelera
-    image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80",
-    stationeryIcon: "🧁",
-    greeting: "El regalo de hoy es...",
-  },
-  {
-    day: 12,
+    day: 13,
     title: "Álbum de recuerdos",
     description: "",
     boxColor: "#912b52", // Verde abeto
@@ -133,17 +144,6 @@ const gifts = [
     ribbonColor: "#e8cf8d", // Oro fino
     image: "https://images.unsplash.com/photo-1544377193-33dcf4d68fb5?auto=format&fit=crop&w=800&q=80",
     stationeryIcon: "📷",
-    greeting: "El regalo de hoy es...",
-  },
-  {
-    day: 13,
-    title: "Vela aromática navideña",
-    description: "",
-    boxColor: "#6b181e", // Granate vela
-    lidColor: "#3f0f13",
-    ribbonColor: "#e6caa1", // Dorado arena
-    image: "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=80",
-    stationeryIcon: "🕯️",
     greeting: "El regalo de hoy es...",
   },
   {
