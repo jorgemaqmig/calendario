@@ -73,9 +73,9 @@ const gifts = [
     day: 7,
     title: "Mini Panettone",
     description: "Un mini Panettone super rico con el que Cometilla ha posado super guapo. Que ricooooo.",
-    boxColor: "#1e382b", // Verde bosque
-    lidColor: "#10241a",
-    ribbonColor: "#e6ace1", // Crema suave
+    boxColor: "#c02931", // Verde bosque
+    lidColor: "#5f1010",
+    ribbonColor: "#d6ec55", // Crema suave
     image: "fotos/panettone.jpeg",
     stationeryIcon: "🍬",
     greeting: "El regalo de hoy es...",
@@ -84,9 +84,9 @@ const gifts = [
     day: 8,
     title: "Cucumber Eye Pad",
     description: "CUCUMBEEEEER jajaja, creo que estos parches están guays, tienen pinta de fresquitos, así que ya me dirás que tal.",
-    boxColor: "#3e5239", // Salvia pino
-    lidColor: "#243321",
-    ribbonColor: "#edd382", // Champán
+    boxColor: "#ca3c8f", // Salvia pino
+    lidColor: "#85346a",
+    ribbonColor: "#edbb82", // Champán
     image: "fotos/cucumber.jpeg",
     stationeryIcon: "📚",
     greeting: "El regalo de hoy es...",
@@ -95,9 +95,9 @@ const gifts = [
     day: 9,
     title: "Bote Orégano",
     description: "No te parece super gracioso? Para la nena que le encanta el orégano, así tendrás un bote siempre a mano.",
-    boxColor: "#1e382b", // Verde bosque
-    lidColor: "#10241a",
-    ribbonColor: "#e6ace1", // Crema suave
+    boxColor: "#39548f", // Verde bosque
+    lidColor: "#212f5c",
+    ribbonColor: "#a9e7e9", // Crema suave
     image: "fotos/oregano.jpeg",
     stationeryIcon: "🍬",
     greeting: "El regalo de hoy es...",
@@ -128,142 +128,142 @@ const gifts = [
     day: 12,
     title: "Charcoal Black Head Mask",
     description: "Me la puse yo en Lugones y nos lo pasamos muy bien, así que espero que te lo pases muy bien tú también mientras te lo pones.",
-    boxColor: "#1e382b", // Verde bosque
-    lidColor: "#10241a",
-    ribbonColor: "#e6ace1", // Crema suave
+    boxColor: "#50438a", // Verde bosque
+    lidColor: "#11154d",
+    ribbonColor: "#5e99dd", // Crema suave
     image: "fotos/charcoal.jpeg",
     stationeryIcon: "🍬",
     greeting: "El regalo de hoy es...",
   },
   {
     day: 13,
-    title: "Álbum de recuerdos",
-    description: "",
+    title: "Choco Lolly Milk Chocolate",
+    description: "Un poquito de chocolate que está super bueeeeno. ÑAAAAAAAAAAM.",
     boxColor: "#912b52", // Verde abeto
     lidColor: "#641e39",
     ribbonColor: "#e8cf8d", // Oro fino
-    image: "https://images.unsplash.com/photo-1544377193-33dcf4d68fb5?auto=format&fit=crop&w=800&q=80",
+    image: "fotos/choco1.jpeg",
     stationeryIcon: "📷",
     greeting: "El regalo de hoy es...",
   },
   {
     day: 14,
-    title: "Un detallito brillante",
-    description: "",
+    title: "Decoración navideña",
+    description: "Para decorar un poco tu habitación o la mía, o tu casa o lo que tu quieras.",
     boxColor: "#5b3846", // Malva joya
     lidColor: "#351d27",
     ribbonColor: "#e7a1a1", // Blanco nieve
-    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80",
+    image: "fotos/xmas.jpeg",
     stationeryIcon: "💎",
     greeting: "El regalo de hoy es...",
   },
   {
     day: 15,
-    title: "Tarde de decorar el árbol",
-    description: "",
+    title: "Choco Lolly Milk Chocolate",
+    description: "Más chocolate de ese, espero que hoy te apetezca chocolateeeee.",
     boxColor: "#173727", // Verde árbol
     lidColor: "#0e2017",
     ribbonColor: "#9e2329", // Rojo lazo
-    image: "https://images.unsplash.com/photo-1512474932049-78ac69ede12c?auto=format&fit=crop&w=800&q=80",
+    image: "fotos/choco2.jpeg",
     stationeryIcon: "🎄",
     greeting: "El regalo de hoy es...",
   },
   {
     day: 16,
-    title: "Cena romántica",
-    description: "",
+    title: "Turrones de chocolate",
+    description: "Fiesta del chocolate, pero es que es navidad. ÑAAAAAAAAAAM.",
     boxColor: "#58141b", // Tinto reserva
     lidColor: "#24090c",
     ribbonColor: "#dfc578", // Oro brillante
-    image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
+    image: "fotos/turron1.jpeg",
     stationeryIcon: "🥂",
     greeting: "El regalo de hoy es...",
   },
   {
     day: 17,
-    title: "Tarde de galletas navideñas",
-    description: "",
+    title: "Choco Lolly Milk Chocolate",
+    description: "Más chocolate jajajajajajajajja. FIESTAAAAAAAAAAAAAAAAAAAAAAA.",
     boxColor: "#5e3621", // Jengibre
     lidColor: "#311f15",
     ribbonColor: "#cce4d0", // Menta pastel
-    image: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=80",
+    image: "fotos/choco3.jpeg",
     stationeryIcon: "🍪",
     greeting: "El regalo de hoy es...",
   },
   {
     day: 18,
-    title: "Entradas para un plan sorpresa",
-    description: "",
+    title: "Popitas",
+    description: "Las mejores palomitas del mundo calidad - precio. Hace mucho que no las comemos.",
     boxColor: "#1f2a36", // Azul teatro
     lidColor: "#131c25",
     ribbonColor: "#dfa375", // Cobre suave
-    image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80",
+    image: "fotos/popitas.jpeg",
     stationeryIcon: "🎟️",
     greeting: "El regalo de hoy es...",
   },
   {
     day: 19,
-    title: "Ramo de flores de invierno",
+    title: "Choco Lolly Milk Chocolate",
     description: "",
     boxColor: "#7e2a42", // Rosa floral
     lidColor: "#3b1620",
     ribbonColor: "#faeedb", // Vainilla
-    image: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80",
+    image: "fotos/choco4.jpeg",
     stationeryIcon: "💐",
     greeting: "El regalo de hoy es...",
   },
   {
     day: 20,
-    title: "Tarde de risas y juegos",
+    title: "Turrones de chocolate",
     description: "",
     boxColor: "#2b4534", // Verde pino
     lidColor: "#16241a",
     ribbonColor: "#ebd596", // Oro cálido
-    image: "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=800&q=80",
+    image: "fotos/turron2.jpeg",
     stationeryIcon: "🎲",
     greeting: "El regalo de hoy es...",
   },
   {
     day: 21,
-    title: "Pista de escapada sorpresa",
+    title: "Choco Lolly Milk Chocolate",
     description: "",
     boxColor: "#573827", // Cuero de viaje
     lidColor: "#271a12",
     ribbonColor: "#9c263d", // Granate
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+    image: "fotos/choco5.jpeg",
     stationeryIcon: "🧭",
     greeting: "El regalo de hoy es...",
   },
   {
     day: 22,
-    title: "Pijama navideño a juego",
+    title: "Smints de fresa",
     description: "",
     boxColor: "#4a1c2d", // Arándano
     lidColor: "#250f17",
     ribbonColor: "#b2ccb5", // Salvia claro
-    image: "https://images.unsplash.com/photo-1543257580-7269da773bf5?auto=format&fit=crop&w=800&q=80",
+    image: "fotos/smints.jpeg",
     stationeryIcon: "🧦",
     greeting: "El regalo de hoy es...",
   },
   {
     day: 23,
-    title: "Talonario de cupones de amor",
+    title: "Turrones de chocolate",
     description: "",
     boxColor: "#744222", // Caramelo
     lidColor: "#3b2212",
     ribbonColor: "#c4c0f0", // Nata
-    image: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=800&q=80",
+    image: "fotos/turron3.jpeg",
     stationeryIcon: "🎟️",
     greeting: "El regalo de hoy es...",
   },
   {
     day: 24,
-    title: "Nochebuena mágica",
+    title: "Decoración navideña",
     description: "",
     boxColor: "#142d20", // Bosque de Nochebuena
     lidColor: "#0c1f15",
     ribbonColor: "#edd483", // Oro luminoso
-    image: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=800&q=80",
+    image: "fotos/arbol.jpeg",
     stationeryIcon: "🕯️",
     greeting: "El regalo de hoy es...",
   },
