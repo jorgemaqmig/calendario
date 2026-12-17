@@ -204,7 +204,7 @@ const gifts = [
   {
     day: 19,
     title: "Choco Lolly Milk Chocolate",
-    description: "",
+    description: "CHOCO LOLLYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
     boxColor: "#7e2a42", // Rosa floral
     lidColor: "#3b1620",
     ribbonColor: "#faeedb", // Vainilla
@@ -215,7 +215,7 @@ const gifts = [
   {
     day: 20,
     title: "Turrones de chocolate",
-    description: "",
+    description: "Más turrones de estos. Estaban buenos? Espero...",
     boxColor: "#2b4534", // Verde pino
     lidColor: "#16241a",
     ribbonColor: "#ebd596", // Oro cálido
@@ -226,7 +226,7 @@ const gifts = [
   {
     day: 21,
     title: "Choco Lolly Milk Chocolate",
-    description: "",
+    description: "Última dósis de Choco Lolly... se acabó la diversión :(",
     boxColor: "#573827", // Cuero de viaje
     lidColor: "#271a12",
     ribbonColor: "#9c263d", // Granate
@@ -237,7 +237,7 @@ const gifts = [
   {
     day: 22,
     title: "Smints de fresa",
-    description: "",
+    description: "Aquí tienes tu cajita de Smintssssss!!! Este es el sabor que ví que creo que más te gustaría.",
     boxColor: "#4a1c2d", // Arándano
     lidColor: "#250f17",
     ribbonColor: "#b2ccb5", // Salvia claro
@@ -248,7 +248,7 @@ const gifts = [
   {
     day: 23,
     title: "Turrones de chocolate",
-    description: "",
+    description: "Última dósis de turrones... Que prefieres: Choco Lolly o Turrones??",
     boxColor: "#744222", // Caramelo
     lidColor: "#3b2212",
     ribbonColor: "#c4c0f0", // Nata
@@ -259,7 +259,7 @@ const gifts = [
   {
     day: 24,
     title: "Decoración navideña",
-    description: "",
+    description: "Árbolito de decoración `para la tu habitación. Yupi.",
     boxColor: "#142d20", // Bosque de Nochebuena
     lidColor: "#0c1f15",
     ribbonColor: "#edd483", // Oro luminoso
